@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tommy Ronquillo · Páginas web para negocios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* 1. Colores y tipografías como variables: cambiás acá y cambia todo el sitio */
+  :root {
+    --bg: #F6F7FB; --surface: #FFFFFF; --ink: #16213A; --muted: #55607A;
+    --line: #D9DEEA; --accent: #2F5BFF; --on-accent: #FFFFFF; --sun: #FFC857;
+    --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+    --body: "DM Sans", system-ui, sans-serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F1526; --surface: #18203A; --ink: #EEF1FA; --muted: #A3ADC6;
+      --line: #2B3556; --accent: #7C9BFF; --on-accent: #0F1526; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F1526; --surface: #18203A; --ink: #EEF1FA; --muted: #A3ADC6;
+    --line: #2B3556; --accent: #7C9BFF; --on-accent: #0F1526; color-scheme: dark;
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; letter-spacing: -0.02em; }
+
+  /* 2. Encabezado */
+  header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; }
+  .logo { font-family: var(--display); font-weight: 800; font-size: 1.25rem; text-decoration: none; }
+  nav { display: flex; gap: 1.5rem; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+  nav a:hover { color: var(--ink); }
+
+  /* 3. Hero: texto a la izquierda, maqueta de navegador a la derecha */
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; padding: 3rem 0 5rem; }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; }
+  .hero p { color: var(--muted); max-width: 34rem; margin: 1.5rem 0 2rem; font-size: 1.1875rem; }
+  .btn { display: inline-block; background: var(--accent); color: var(--on-accent); padding: 0.9rem 1.5rem; border-radius: 0.5rem; font-weight: 500; text-decoration: none; }
+  .btn:hover { filter: brightness(1.1); }
+  .btn.ghost { background: none; color: var(--ink); border: 1px solid var(--line); margin-left: 0.5rem; }
+
+  /* Ventana de navegador hecha solo con CSS */
+  .browser { background: var(--surface); border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; }
+  .browser .bar { display: flex; gap: 0.4rem; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); }
+  .browser .bar i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--line); }
+  .screen { padding: 1.25rem; min-height: 11rem; display: grid; gap: 0.6rem; align-content: start; }
+  .screen b { display: block; height: 0.9rem; border-radius: 0.3rem; background: var(--ink); width: 70%; }
+  .screen span { display: block; height: 0.5rem; border-radius: 0.3rem; background: var(--line); }
+  .screen em { display: block; height: 2rem; width: 6rem; border-radius: 0.4rem; background: var(--sun); margin-top: 0.5rem; }
+
+  /* 4. Secciones */
+  section { padding: 4rem 0; border-top: 1px solid var(--line); }
+  section > .wrap > h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: 2rem; max-width: 30rem; }
+
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .services h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+  .services p { color: var(--muted); margin: 0; }
+
+  .works { display: grid; grid-template-columns: minmax(0, 360px); gap: 1.5rem; }
+  .work h3 { font-size: 1.2rem; margin: 1rem 0 0.25rem; }
+  .work p { color: var(--muted); margin: 0; font-size: 0.975rem; }
+  .work .screen { min-height: 9rem; }
+  .w1 .screen { background: #FBE9D0; } .w2 .screen { background: #D8F0E6; } .w3 .screen { background: #E3E1F7; }
+  .w1 .screen b, .w2 .screen b, .w3 .screen b { background: #16213A; }
+  .w1 .screen span, .w2 .screen span { background: rgba(22,33,58,.18); } .w3 .screen span { background: rgba(22,33,58,.18); }
+  .w1 em { background: #E4572E; } .w2 em { background: #1F8A70; } .w3 em { background: #5B4BDB; }
+
+  .contact p { color: var(--muted); max-width: 32rem; margin: 0 0 1.5rem; }
+  footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: 0.95rem; }
+
+  /* 5. Responsive: en pantallas chicas todo pasa a una columna */
+  @media (max-width: 800px) {
+    .hero, .services, .works { grid-template-columns: 1fr; }
+    nav { gap: 1rem; }
+    .btn.ghost { margin: 0.75rem 0 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#" style="display:flex;align-items:center;gap:.6rem"><img src="logo-icono.svg" alt="" width="36" height="36">Tommy Ronquillo | Diseño web</a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Tu negocio, con una página que vende.</h1>
+        <p>Diseño sitios claros y rápidos para comercios y profesionales de Argentina. Vos me contás qué hacés, yo me encargo de que te encuentren y te escriban.</p>
+        <a class="btn" href="#contacto">Pedir presupuesto</a>
+        <a class="btn ghost" href="#trabajos">Ver trabajos</a>
+      </div>
+      <div class="browser" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="screen"><b></b><span style="width:90%"></span><span style="width:75%"></span><span style="width:82%"></span><em></em></div>
+      </div>
+    </div>
+  </main>
+
+  <section id="servicios">
+    <div class="wrap" style="padding:0">
+      <h2>Lo que puedo hacer por tu negocio</h2>
+      <div class="services">
+        <div><h3>Landing page</h3><p>Una sola página enfocada en que te contacten por WhatsApp o mail. Ideal para lanzar rápido.</p></div>
+        <div><h3>Sitio para tu comercio</h3><p>Inicio, servicios, galería y contacto. Se ve bien en el celular, donde la mayoría te va a mirar.</p></div>
+        <div><h3>Mantenimiento mensual</h3><p>Cambios de precios, fotos y textos, más hosting y soporte, sin que tengas que tocar nada.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="trabajos">
+    <div class="wrap" style="padding:0">
+      <h2>Proyectos</h2>
+      <div class="works">
+        <a class="work w1" href="demo-panaderia.html" style="text-decoration:none;color:inherit;display:block"><div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><b></b><span style="width:85%"></span><span style="width:60%"></span><em></em></div></div><h3>Panadería La Espiga</h3><p>Proyecto de práctica: menú, horarios y pedidos por WhatsApp. Ver sitio.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="wrap" style="padding:0">
+      <h2>Contame qué necesitás</h2>
+      <p>Te respondo en menos de 24 horas con una propuesta y un precio cerrado.</p>
+      <a class="btn" href="mailto:Tommymorocho201@hotmail.com">Escribime por mail</a>
+      <a class="btn ghost" href="https://wa.me/5492216106775">WhatsApp</a>
+    </div>
+  </section>
+</div>
+<footer><div class="wrap">© 2026 Tommy Ronquillo · La Plata, Buenos Aires</div></footer>
+</body>
+</html>
